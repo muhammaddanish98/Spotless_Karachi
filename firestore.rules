@@ -1,0 +1,127 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    function isVolunteer() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/volunteers/$(request.auth.uid));
+    }
+
+    function isPhoto(value) {
+      return value is string
+        && value.size() <= 400000
+        && value.matches('data:image/jpeg;base64,.*');
+    }
+
+    function changedOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    // Community heat alerts are written manually by a trusted admin in Firebase Console.
+    match /config/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Water and shade points are curated by a trusted admin.
+    match /points/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // A user can create and read only their own volunteer profile.
+    // Points and cleanup totals are intentionally not client-editable.
+    match /volunteers/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'joinedAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 60
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254;
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'email'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 60;
+      allow delete: if false;
+    }
+
+    match /reports/{reportId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'photo', 'area', 'lat', 'lng', 'status', 'reporter', 'createdAt',
+          'category', 'severity', 'recycle', 'aiSummary'
+        ])
+        && request.resource.data.reporter == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.area is string
+        && request.resource.data.area.size() > 0
+        && request.resource.data.area.size() <= 100
+        && request.resource.data.lat is number
+        && request.resource.data.lat >= -90
+        && request.resource.data.lat <= 90
+        && request.resource.data.lng is number
+        && request.resource.data.lng >= -180
+        && request.resource.data.lng <= 180
+        && isPhoto(request.resource.data.photo)
+        && request.resource.data.category is string
+        && request.resource.data.category.size() <= 40
+        && request.resource.data.severity in ['low', 'medium', 'high']
+        && request.resource.data.recycle is string
+        && request.resource.data.recycle.size() <= 180
+        && request.resource.data.aiSummary is string
+        && request.resource.data.aiSummary.size() <= 160;
+
+      allow update: if signedIn() && (
+        // A verified volunteer claims an open cleanup.
+        (isVolunteer()
+          && resource.data.status == 'open'
+          && request.resource.data.status == 'claimed'
+          && request.resource.data.claimedBy == request.auth.uid
+          && changedOnly(['status', 'claimedBy']))
+        ||
+        // The volunteer releases their own claim.
+        (resource.data.status == 'claimed'
+          && resource.data.claimedBy == request.auth.uid
+          && request.resource.data.status == 'open'
+          && request.resource.data.claimedBy == ''
+          && changedOnly(['status', 'claimedBy']))
+        ||
+        // The volunteer uploads an after photo.
+        (resource.data.status == 'claimed'
+          && resource.data.claimedBy == request.auth.uid
+          && request.resource.data.status == 'done'
+          && request.resource.data.doneAt == request.time
+          && isPhoto(request.resource.data.afterPhoto)
+          && changedOnly(['status', 'afterPhoto', 'doneAt']))
+        ||
+        // Original reporter confirms the cleanup.
+        (resource.data.status == 'done'
+          && resource.data.reporter == request.auth.uid
+          && resource.data.claimedBy != request.auth.uid
+          && request.resource.data.status == 'verified'
+          && changedOnly(['status']))
+      );
+      allow delete: if isAdmin();
+    }
+  }
+}

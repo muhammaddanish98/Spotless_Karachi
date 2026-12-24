@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saaf Karachi Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main style="max-width:640px;margin:auto;padding:20px">
+  <h1>Saaf Karachi admin</h1>
+  <div id="message" class="message" role="status" hidden></div>
+  <form id="login" class="panel form-stack">
+    <label>Email<input id="email" type="email" required></label>
+    <label>Password<input id="password" type="password" required></label>
+    <button class="button button-primary">Log in</button>
+  </form>
+  <div id="panel" hidden>
+    <button id="logout" class="button button-light">Log out</button>
+    <form id="heat" class="panel form-stack">
+      <h2>Heat alert</h2>
+      <label>Message<input id="heat-text" maxlength="200" required></label>
+      <label><span><input id="heat-active" type="checkbox"> Alert is on</span></label>
+      <button class="button button-primary">Save alert</button>
+    </form>
+    <form id="point" class="panel form-stack">
+      <h2>Add water or shade point</h2>
+      <label>Name<input id="name" maxlength="80" required></label>
+      <label>Type<select id="type"><option>water</option><option>shade</option></select></label>
+      <label>Latitude<input id="lat" type="number" step="any" min="-90" max="90" required></label>
+      <label>Longitude<input id="lng" type="number" step="any" min="-180" max="180" required></label>
+      <button class="button button-primary">Add point</button>
+    </form>
+    <section class="panel"><h2>Points</h2><div id="points"></div></section>
+    <section class="panel"><h2>Reports</h2><div id="reports"></div></section>
+  </div>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

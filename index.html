@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087f5b">
+  <meta name="description" content="Saaf Karachi — report waste, organize cleanups and find heat-safe places.">
+  <title>Saaf Karachi | Cleaner streets, cooler communities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Saaf Karachi home">
+        <span class="brand-mark">SK</span>
+        <span><strong>saaf<span>karachi</span></strong><small>Cleaner streets. Cooler lives.</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#report"><span>＋</span> Report a problem</a>
+        <a class="nav-link" href="#cleanups"><span>♧</span> Community cleanups</a>
+        <a class="nav-link" href="#heat-section"><span>☀</span> Heat safety</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="impact-mini">
+          <span class="mini-icon">✦</span>
+          <strong>Small actions, big impact.</strong>
+          <p>Every verified cleanup makes our city a little better.</p>
+        </div>
+        <div class="profile-row">
+          <div class="avatar" id="avatar">S</div>
+          <div class="profile-copy"><strong id="profile-name">Community member</strong><small id="profile-email">Sign in to continue</small></div>
+          <button class="icon-button" id="logout" title="Log out" aria-label="Log out" hidden>↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">KARACHI • COMMUNITY ACTION</div>
+          <h1 id="greeting">A cleaner Karachi starts here.</h1>
+        </div>
+        <div class="top-actions">
+          <span class="live-pill"><i></i> Community live</span>
+          <button class="button button-dark" id="top-report" type="button">＋ Report an issue</button>
+        </div>
+      </header>
+
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+      <section id="auth" class="auth-card" hidden>
+        <div class="auth-art">
+          <div class="auth-orb orb-one"></div><div class="auth-orb orb-two"></div>
+          <span class="auth-leaf">✳</span>
+          <p class="eyebrow">YOUR CITY. YOUR IMPACT.</p>
+          <h2>Let's make<br>Karachi shine.</h2>
+          <p>Join neighbors reporting waste, organizing cleanups and keeping each other safe during the heat.</p>
+        </div>
+        <div class="auth-form-wrap">
+          <p class="eyebrow">WELCOME TO SAAF KARACHI</p>
+          <h2>Good to have you here.</h2>
+          <p class="muted">Sign in or create your community account.</p>
+          <form id="auth-form" class="form-stack">
+            <label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label>Password<input id="password" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required></label>
+            <div class="auth-buttons">
+              <button class="button button-primary" name="intent" value="login">Log in</button>
+              <button class="button button-light" name="intent" value="signup">Create account</button>
+            </div>
+          </form>
+          <div class="auth-divider"><span>or</span></div>
+          <button id="google-login" class="button button-google" type="button"><b>G</b> Continue with Google</button>
+          <button id="reset-password" class="text-button" type="button">Forgot password?</button>
+        </div>
+      </section>
+
+      <div id="app-content" hidden>
+        <section id="overview" class="stats-grid">
+          <article class="stat-card stat-green"><div class="stat-top"><span>Reports received</span><span class="stat-icon">▤</span></div><strong id="stat-reports">—</strong><small>Latest community reports</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Cleanups completed</span><span class="stat-icon green-icon">✓</span></div><strong id="stat-cleaned">—</strong><small>Done or community verified</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Awaiting volunteers</span><span class="stat-icon amber-icon">♧</span></div><strong id="stat-open">—</strong><small>Open cleanup opportunities</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Avg. cleanup time</span><span class="stat-icon blue-icon">◷</span></div><strong id="stat-time">—</strong><small>Based on completed reports</small></article>
+        </section>
+
+        <section class="feature-grid">
+          <article id="report" class="panel report-panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">TAKE ACTION</p><h2>Report a garbage pile</h2><p class="muted">Snap it. Pin it. Help get it cleaned.</p></div>
+              <span class="heading-icon">＋</span>
+            </div>
+            <form id="report-form" class="form-stack">
+              <label class="upload-zone" for="photo">
+                <span class="upload-symbol">↑</span><strong id="photo-label">Choose a photo</strong><small>JPG or PNG • Max 8 MB</small>
+                <input id="photo" type="file" accept="image/*" required>
+              </label>
+              <img id="photo-preview" class="photo-preview" alt="Selected report preview" hidden>
+              <label>Area or nearby landmark<input id="area" maxlength="100" placeholder="e.g. Gulshan-e-Iqbal, Block 7" required></label>
+              <div class="location-row"><span class="location-dot"></span><span id="location-status">Your location will be requested when you submit.</span><button id="locate-report" class="text-button" type="button">Get location</button></div>
+              <button class="button button-primary button-wide" type="submit">Submit report <span>→</span></button>
+              <p class="form-note">Gemini will help classify the waste. Please avoid including people's faces or private information.</p>
+            </form>
+          </article>
+
+          <article id="heat-section" class="panel heat-panel">
+            <div class="heat-header"><span class="sun-badge">☀</span><span class="eyebrow">HEAT SAFETY</span><span class="heat-live">COMMUNITY ALERT</span></div>
+            <h2>Stay cool.<br>Look out for each other.</h2>
+            <p id="heat-message">No active community heat alert has been posted. Check official weather guidance during hot weather.</p>
+            <div class="heat-actions">
+              <button id="find-points" class="button button-dark" type="button">Find water & shade <span>→</span></button>
+              <span class="heat-footnote">Use verified public facilities and follow official advisories.</span>
+            </div>
+          </article>
+        </section>
+
+        <section id="cleanups" class="panel cleanups-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">MAKE IT HAPPEN</p><h2>Community cleanups</h2><p class="muted">Claim an open task, upload an after photo and help close the loop.</p></div>
+            <select id="filter" aria-label="Filter reports"><option value="">All reports</option><option value="open">Needs a volunteer</option><option value="claimed">In progress</option><option value="done">Awaiting confirmation</option><option value="verified">Verified clean</option></select>
+          </div>
+          <div id="report-list" class="report-grid"><div class="empty-state">Your community reports will appear here.</div></div>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="panel points-panel">
+            <div class="section-heading"><div><p class="eyebrow">COOLER KARACHI</p><h2>Nearby water & shade</h2></div><span class="heading-icon blue-bg">⌖</span></div>
+            <div id="points-list" class="points-list"><p class="muted">Find nearby verified water and shade points.</p></div>
+            <button id="find-points-secondary" class="button button-light button-wide" type="button">Find places near me</button>
+          </article>
+          <article class="panel impact-panel">
+            <div class="section-heading"><div><p class="eyebrow">COMMUNITY IMPACT</p><h2>Progress at a glance</h2></div><span class="heading-icon green-bg">✦</span></div>
+            <div class="impact-number"><strong id="impact-rate">0%</strong><span>of reported cleanups verified</span></div>
+            <div class="progress-track"><span id="impact-progress"></span></div>
+            <p class="muted" id="impact-copy">Every verified report helps us understand what is improving.</p>
+          </article>
+        </section>
+      </div>
+      <footer><span>© <span id="year"></span> Saaf Karachi</span><span>Built for cleaner streets and safer neighborhoods.</span></footer>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
