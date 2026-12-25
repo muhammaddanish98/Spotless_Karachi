@@ -230,7 +230,7 @@ $("report-form").addEventListener("submit", event => {
     $("photo-preview").hidden = true;
     $("photo-label").textContent = "Choose a photo";
     $("location-status").textContent = "Your location will be requested when you submit.";
-    say("Report submitted. Thank you for helping Saaf Karachi!");
+    say("Report submitted. Thank you for helping Spotless Karachi!");
   });
 });
 
