@@ -2,7 +2,7 @@
 
 Report it. Clean it. Prove it.
 
-**Live app:** https://saaf-karachi.netlify.app/
+**Live app:** https://spotless-karachi.netlify.app/
 
 Built for the "Saaf Karachi" task at CodeStorm, Hack Day Karachi.
 
